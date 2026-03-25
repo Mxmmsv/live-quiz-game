@@ -1,12 +1,18 @@
 import { sendError } from '../transport/index.js';
 
+import { handleRegMessage } from './reg.js';
 import type { ClientMessageContext } from './types.js';
 
 export const handleClientMessage = ({ message, store, ws }: ClientMessageContext): void => {
-  void store;
-
   switch (message.type) {
     case 'reg':
+      handleRegMessage({
+        message,
+        store,
+        ws,
+      });
+      return;
+
     case 'create_game':
     case 'join_game':
     case 'start_game':

@@ -48,6 +48,13 @@ export interface RegData {
   password: string;
 }
 
+export interface RegResponseData {
+  name: string;
+  index: string;
+  error: boolean;
+  errorText: string;
+}
+
 export interface CreateGameData {
   questions: Question[];
 }
