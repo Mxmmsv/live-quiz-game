@@ -1,5 +1,6 @@
 import { sendError } from '../transport/index.js';
 
+import { handleCreateGameMessage } from './create-game.js';
 import { handleRegMessage } from './reg.js';
 import type { ClientMessageContext } from './types.js';
 
@@ -14,6 +15,13 @@ export const handleClientMessage = ({ message, store, ws }: ClientMessageContext
       return;
 
     case 'create_game':
+      handleCreateGameMessage({
+        message,
+        store,
+        ws,
+      });
+      return;
+
     case 'join_game':
     case 'start_game':
     case 'answer':

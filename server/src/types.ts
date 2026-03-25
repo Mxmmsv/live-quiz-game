@@ -59,6 +59,11 @@ export interface CreateGameData {
   questions: Question[];
 }
 
+export interface GameCreatedResponseData {
+  gameId: string;
+  code: string;
+}
+
 export interface JoinGameData {
   code: string;
 }
