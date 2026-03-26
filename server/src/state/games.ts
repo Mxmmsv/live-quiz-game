@@ -2,8 +2,8 @@ import type WebSocket from 'ws';
 
 import type { Game, Player, Question, QuestionMessageData } from '../types.js';
 
-import type { AppStore } from './types.js';
 import { getUserById } from './users.js';
+import type { AppStore } from './types.js';
 
 export const getGameAudienceSockets = (store: AppStore, game: Game): WebSocket[] => {
   const sockets = new Set<WebSocket>();

@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 
-import { getUserById } from '../state/index.js';
-import { send } from '../transport/index.js';
-import type { RegData, RegResponseData, User } from '../types.js';
-import { bindSocketToUser, clearSocketUser, getUserIdBySocket } from '../utils/index.js';
+import { getUserById } from '@/state';
+import { send } from '@/transport';
+import { bindSocketToUser, clearSocketUser, getUserIdBySocket } from '@/utils';
+import type { RegData, RegResponseData, User } from '@/types';
 
 import type { ClientMessageContext } from './types.js';
 

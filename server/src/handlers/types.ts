@@ -1,7 +1,7 @@
 import type WebSocket from 'ws';
 
-import type { AppStore } from '../state/index.js';
-import type { WSMessage } from '../types.js';
+import type { AppStore } from '@/state';
+import type { WSMessage } from '@/types';
 
 export interface ClientMessageContext {
   message: WSMessage;

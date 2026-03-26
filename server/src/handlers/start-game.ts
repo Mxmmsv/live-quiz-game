@@ -1,7 +1,7 @@
-import { completeQuestion } from '../game-runtime/index.js';
-import { getGameAudienceSockets, startQuestionTimer, toQuestionMessageData } from '../state/index.js';
-import { broadcast, sendError } from '../transport/index.js';
-import type { StartGameData } from '../types.js';
+import { completeQuestion } from '@/game-runtime';
+import { getGameAudienceSockets, startQuestionTimer, toQuestionMessageData } from '@/state';
+import { broadcast, sendError } from '@/transport';
+import type { StartGameData } from '@/types';
 
 import { requireAuthenticatedUser } from './auth.js';
 import type { ClientMessageContext } from './types.js';

@@ -1,4 +1,4 @@
-import { sendError } from '../transport/index.js';
+import { sendError } from '@/transport';
 
 import { handleAnswerMessage } from './answer.js';
 import { handleCreateGameMessage } from './create-game.js';

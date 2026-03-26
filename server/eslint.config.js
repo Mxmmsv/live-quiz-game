@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import importX from 'eslint-plugin-import-x';
-import perfectionist from 'eslint-plugin-perfectionist';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -39,7 +39,7 @@ export default tseslint.config(
     },
     plugins: {
       'import-x': importX,
-      perfectionist,
+      'simple-import-sort': simpleImportSort,
     },
     settings: {
       'import-x/resolver-next': [
@@ -76,105 +76,25 @@ export default tseslint.config(
       'import-x/consistent-type-specifier-style': ['error', 'prefer-top-level'],
       'import-x/no-duplicates': 'error',
       'import-x/no-unresolved': 'error',
-      'perfectionist/sort-imports': [
+      'simple-import-sort/imports': [
         'error',
         {
-          customGroups: [
-            {
-              anyOf: [
-                {
-                  modifiers: ['value'],
-                  selector: 'builtin',
-                },
-                {
-                  modifiers: ['value'],
-                  selector: 'external',
-                },
-              ],
-              groupName: 'external-value',
-            },
-            {
-              anyOf: [
-                {
-                  modifiers: ['type'],
-                  selector: 'builtin',
-                },
-                {
-                  modifiers: ['type'],
-                  selector: 'external',
-                },
-              ],
-              groupName: 'external-type',
-            },
-            {
-              anyOf: [
-                {
-                  modifiers: ['value'],
-                  selector: 'sibling',
-                },
-                {
-                  modifiers: ['value'],
-                  selector: 'index',
-                },
-              ],
-              groupName: 'sibling-value',
-            },
-            {
-              anyOf: [
-                {
-                  modifiers: ['type'],
-                  selector: 'sibling',
-                },
-                {
-                  modifiers: ['type'],
-                  selector: 'index',
-                },
-              ],
-              groupName: 'sibling-type',
-            },
-          ],
           groups: [
-            ['external-value', 'external-type'],
-            {
-              newlinesBetween: 1,
-            },
-            ['value-internal', 'type-internal'],
-            {
-              newlinesBetween: 1,
-            },
-            ['value-parent', 'type-parent'],
-            {
-              newlinesBetween: 1,
-            },
-            ['sibling-value', 'sibling-type'],
+            ['^\\u0000', '^node:', '^@?\\w', '^node:.*\\u0000$', '^@?\\w.*\\u0000$'],
+            ['^@/', '^@/.*\\u0000$'],
+            ['^\\.\\.(?!/?$)', '^\\.\\./?$', '^\\.\\.(?!/?$).*\\u0000$', '^\\.\\./?\\u0000$'],
+            [
+              '^\\./(?=.*/)(?!/?$)',
+              '^\\.(?!/?$)',
+              '^\\./?$',
+              '^\\./(?=.*/)(?!/?$).*\\u0000$',
+              '^\\.(?!/?$).*\\u0000$',
+              '^\\./?\\u0000$',
+            ],
           ],
-          ignoreCase: true,
-          internalPattern: ['^@/.+'],
-          newlinesBetween: 1,
-          newlinesInside: 0,
-          order: 'asc',
-          tsconfig: {
-            rootDir: tsconfigRootDir,
-          },
-          type: 'alphabetical',
         },
       ],
-      'perfectionist/sort-named-exports': [
-        'error',
-        {
-          ignoreCase: true,
-          order: 'asc',
-          type: 'alphabetical',
-        },
-      ],
-      'perfectionist/sort-named-imports': [
-        'error',
-        {
-          ignoreCase: true,
-          order: 'asc',
-          type: 'alphabetical',
-        },
-      ],
+      'simple-import-sort/exports': 'error',
     },
   },
   {

@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import { WebSocketServer } from 'ws';
 
-import { handleClientMessage, handleSocketClose } from './handlers/index.js';
-import { store } from './state/index.js';
-import { parseIncomingMessage, sendError } from './transport/index.js';
+import { handleClientMessage, handleSocketClose } from '@/handlers';
+import { store } from '@/state';
+import { parseIncomingMessage, sendError } from '@/transport';
 
 const portValue = process.env.PORT;
 

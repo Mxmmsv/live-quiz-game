@@ -4,10 +4,10 @@ import {
   getGameAudienceSockets,
   startQuestionTimer,
   toQuestionMessageData,
-} from '../state/index.js';
-import type { AppStore } from '../state/types.js';
-import { broadcast } from '../transport/index.js';
-import type { Game, GameFinishedMessageData, ScoreboardEntry } from '../types.js';
+} from '@/state';
+import { broadcast } from '@/transport';
+import type { AppStore } from '@/state';
+import type { Game, GameFinishedMessageData, ScoreboardEntry } from '@/types';
 
 import { finalizeQuestion } from './finalize-question.js';
 

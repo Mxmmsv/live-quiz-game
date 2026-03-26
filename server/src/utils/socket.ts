@@ -1,6 +1,6 @@
 import type WebSocket from 'ws';
 
-import type { AppStore } from '../state/index.js';
+import type { AppStore } from '@/state';
 
 export const bindSocketToUser = (store: AppStore, ws: WebSocket, userId: string): void => {
   store.userIdBySocket.set(ws, userId);

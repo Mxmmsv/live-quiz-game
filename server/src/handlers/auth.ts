@@ -1,7 +1,7 @@
-import { getUserById } from '../state/index.js';
-import { sendError } from '../transport/index.js';
-import type { User } from '../types.js';
-import { getUserIdBySocket } from '../utils/index.js';
+import { getUserById } from '@/state';
+import { sendError } from '@/transport';
+import { getUserIdBySocket } from '@/utils';
+import type { User } from '@/types';
 
 import type { ClientMessageContext } from './types.js';
 

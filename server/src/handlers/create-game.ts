@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
-import { send, sendError } from '../transport/index.js';
-import type { CreateGameData, Game, GameCreatedResponseData, Question } from '../types.js';
+import { send, sendError } from '@/transport';
+import type { CreateGameData, Game, GameCreatedResponseData, Question } from '@/types';
 
 import { requireAuthenticatedUser } from './auth.js';
 import type { ClientMessageContext } from './types.js';

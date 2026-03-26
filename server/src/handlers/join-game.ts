@@ -1,12 +1,12 @@
-import { getGameAudienceSockets, getPlayerById, toPublicPlayers } from '../state/index.js';
-import { broadcast, send, sendError } from '../transport/index.js';
+import { getGameAudienceSockets, getPlayerById, toPublicPlayers } from '@/state';
+import { broadcast, send, sendError } from '@/transport';
 import type {
   Game,
   GameJoinedResponseData,
   JoinGameData,
   Player,
   PlayerJoinedMessageData,
-} from '../types.js';
+} from '@/types';
 
 import { requireAuthenticatedUser } from './auth.js';
 import type { ClientMessageContext } from './types.js';

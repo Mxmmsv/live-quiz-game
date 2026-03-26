@@ -1,6 +1,6 @@
 import type WebSocket from 'ws';
 
-import { completeQuestion } from '../game-runtime/index.js';
+import { completeQuestion } from '@/game-runtime';
 import {
   findGameByPlayerId,
   getGameAudienceSockets,
@@ -9,11 +9,11 @@ import {
   haveAllPlayersAnswered,
   removePlayerFromGame,
   toPublicPlayers,
-} from '../state/index.js';
-import type { AppStore } from '../state/types.js';
-import { broadcast } from '../transport/index.js';
-import type { Game } from '../types.js';
-import { clearSocketUser, getUserIdBySocket } from '../utils/index.js';
+} from '@/state';
+import { broadcast } from '@/transport';
+import { clearSocketUser, getUserIdBySocket } from '@/utils';
+import type { AppStore } from '@/state';
+import type { Game } from '@/types';
 
 const broadcastPlayersUpdate = (store: AppStore, game: Game): void => {
   broadcast(getGameAudienceSockets(store, game), 'update_players', toPublicPlayers(game.players));

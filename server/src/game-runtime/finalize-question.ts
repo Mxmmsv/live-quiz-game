@@ -1,7 +1,7 @@
-import { closeQuestionWindow, getGameAudienceSockets } from '../state/index.js';
-import type { AppStore } from '../state/types.js';
-import { broadcast } from '../transport/index.js';
-import type { Game, PlayerResult, QuestionResultMessageData } from '../types.js';
+import { closeQuestionWindow, getGameAudienceSockets } from '@/state';
+import { broadcast } from '@/transport';
+import type { AppStore } from '@/state';
+import type { Game, PlayerResult, QuestionResultMessageData } from '@/types';
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), max);

@@ -1,7 +1,12 @@
-import { completeQuestion } from '../game-runtime/index.js';
-import { getPlayerById, haveAllPlayersAnswered, isQuestionAcceptingAnswers, markPlayerAnswer } from '../state/index.js';
-import { send, sendError } from '../transport/index.js';
-import type { AnswerAcceptedMessageData, AnswerData } from '../types.js';
+import { completeQuestion } from '@/game-runtime';
+import {
+  getPlayerById,
+  haveAllPlayersAnswered,
+  isQuestionAcceptingAnswers,
+  markPlayerAnswer,
+} from '@/state';
+import { send, sendError } from '@/transport';
+import type { AnswerAcceptedMessageData, AnswerData } from '@/types';
 
 import { requireAuthenticatedUser } from './auth.js';
 import type { ClientMessageContext } from './types.js';
