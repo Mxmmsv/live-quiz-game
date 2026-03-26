@@ -68,6 +68,15 @@ export interface JoinGameData {
   code: string;
 }
 
+export interface GameJoinedResponseData {
+  gameId: string;
+}
+
+export interface PlayerJoinedMessageData {
+  playerName: string;
+  playerCount: number;
+}
+
 export interface StartGameData {
   gameId: string;
 }
