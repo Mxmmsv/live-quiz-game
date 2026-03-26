@@ -17,6 +17,11 @@ export interface Question {
   timeLimitSec: number;
 }
 
+export interface AnswerRecord {
+  answerIndex: number;
+  timestamp: number;
+}
+
 export interface Game {
   id: string;
   code: string;
@@ -29,7 +34,8 @@ export interface Game {
   questionDeadlineAt?: number;
   questionStartTime?: number;
   questionTimer?: NodeJS.Timeout;
-  playerAnswers: Map<string, { answerIndex: number; timestamp: number }>;
+  questionTransitionTimer?: NodeJS.Timeout;
+  playerAnswers: Map<string, AnswerRecord>;
 }
 
 export interface User {
@@ -43,6 +49,14 @@ export interface WSMessage {
   type: string;
   data: unknown;
   id: number;
+}
+
+export interface GameIdData {
+  gameId: string;
+}
+
+export interface QuestionIndexData {
+  questionIndex: number;
 }
 
 export interface RegData {
@@ -70,18 +84,14 @@ export interface JoinGameData {
   code: string;
 }
 
-export interface GameJoinedResponseData {
-  gameId: string;
-}
+export type GameJoinedResponseData = GameIdData;
 
 export interface PlayerJoinedMessageData {
   playerName: string;
   playerCount: number;
 }
 
-export interface StartGameData {
-  gameId: string;
-}
+export type StartGameData = GameIdData;
 
 export interface QuestionMessageData {
   questionNumber: number;
@@ -91,17 +101,13 @@ export interface QuestionMessageData {
   timeLimitSec: number;
 }
 
-export interface AnswerAcceptedMessageData {
-  questionIndex: number;
-}
+export type AnswerAcceptedMessageData = QuestionIndexData;
 
-export interface AnswerData {
-  gameId: string;
-  questionIndex: number;
+export interface AnswerData extends GameIdData, QuestionIndexData {
   answerIndex: number;
 }
 
-export interface PlayerQuestionResult {
+export interface PlayerResult {
   name: string;
   answered: boolean;
   correct: boolean;
@@ -109,10 +115,9 @@ export interface PlayerQuestionResult {
   totalScore: number;
 }
 
-export interface QuestionResultMessageData {
-  questionIndex: number;
+export interface QuestionResultMessageData extends QuestionIndexData {
   correctIndex: number;
-  playerResults: PlayerQuestionResult[];
+  playerResults: PlayerResult[];
 }
 
 export interface ScoreboardEntry {
@@ -123,4 +128,8 @@ export interface ScoreboardEntry {
 
 export interface GameFinishedMessageData {
   scoreboard: ScoreboardEntry[];
+}
+
+export interface ErrorMessageData {
+  message: string;
 }
