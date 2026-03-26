@@ -100,3 +100,17 @@ export interface AnswerData {
   questionIndex: number;
   answerIndex: number;
 }
+
+export interface PlayerQuestionResult {
+  name: string;
+  answered: boolean;
+  correct: boolean;
+  pointsEarned: number;
+  totalScore: number;
+}
+
+export interface QuestionResultMessageData {
+  questionIndex: number;
+  correctIndex: number;
+  playerResults: PlayerQuestionResult[];
+}

@@ -44,6 +44,7 @@ export const clearQuestionTimer = (game: Game): void => {
 export const closeQuestionWindow = (game: Game): void => {
   clearQuestionTimer(game);
   game.questionAcceptingAnswers = false;
+  game.questionDeadlineAt = undefined;
 };
 
 export const getQuestionByIndex = (game: Game, questionIndex: number): Question | undefined =>
@@ -68,7 +69,7 @@ export const toQuestionMessageData = (
   };
 };
 
-export const startQuestionTimer = (game: Game): void => {
+export const startQuestionTimer = (game: Game, onExpire: () => void): void => {
   const currentQuestion = getQuestionByIndex(game, game.currentQuestion);
 
   if (!currentQuestion) {
@@ -80,8 +81,7 @@ export const startQuestionTimer = (game: Game): void => {
   game.questionAcceptingAnswers = true;
   game.questionDeadlineAt = Date.now() + currentQuestion.timeLimitSec * 1000;
   game.questionTimer = setTimeout(() => {
-    game.questionAcceptingAnswers = false;
-    game.questionTimer = undefined;
+    onExpire();
   }, currentQuestion.timeLimitSec * 1000);
 };
 
@@ -119,12 +119,3 @@ export const markPlayerAnswer = (
 
 export const haveAllPlayersAnswered = (game: Game): boolean =>
   game.players.length > 0 && game.players.every((player) => game.playerAnswers.has(player.index));
-
-export const tryCloseQuestionEarly = (game: Game): boolean => {
-  if (!haveAllPlayersAnswered(game)) {
-    return false;
-  }
-
-  closeQuestionWindow(game);
-  return true;
-};
