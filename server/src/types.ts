@@ -114,3 +114,13 @@ export interface QuestionResultMessageData {
   correctIndex: number;
   playerResults: PlayerQuestionResult[];
 }
+
+export interface ScoreboardEntry {
+  name: string;
+  score: number;
+  rank: number;
+}
+
+export interface GameFinishedMessageData {
+  scoreboard: ScoreboardEntry[];
+}

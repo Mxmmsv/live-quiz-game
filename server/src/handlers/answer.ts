@@ -1,4 +1,4 @@
-import { finalizeQuestion } from '../game-runtime/index.js';
+import { completeQuestion } from '../game-runtime/index.js';
 import { getPlayerById, haveAllPlayersAnswered, isQuestionAcceptingAnswers, markPlayerAnswer } from '../state/index.js';
 import { send, sendError } from '../transport/index.js';
 import type { AnswerAcceptedMessageData, AnswerData } from '../types.js';
@@ -109,6 +109,6 @@ export const handleAnswerMessage = (context: ClientMessageContext): void => {
   });
 
   if (haveAllPlayersAnswered(game)) {
-    finalizeQuestion(context.store, game);
+    completeQuestion(context.store, game);
   }
 };
