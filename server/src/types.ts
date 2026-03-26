@@ -25,6 +25,8 @@ export interface Game {
   players: Player[];
   currentQuestion: number;
   status: 'waiting' | 'in_progress' | 'finished';
+  questionAcceptingAnswers?: boolean;
+  questionDeadlineAt?: number;
   questionStartTime?: number;
   questionTimer?: NodeJS.Timeout;
   playerAnswers: Map<string, { answerIndex: number; timestamp: number }>;
@@ -87,6 +89,10 @@ export interface QuestionMessageData {
   text: string;
   options: string[];
   timeLimitSec: number;
+}
+
+export interface AnswerAcceptedMessageData {
+  questionIndex: number;
 }
 
 export interface AnswerData {

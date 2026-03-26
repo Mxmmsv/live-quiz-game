@@ -41,6 +41,11 @@ export const clearQuestionTimer = (game: Game): void => {
   game.questionTimer = undefined;
 };
 
+export const closeQuestionWindow = (game: Game): void => {
+  clearQuestionTimer(game);
+  game.questionAcceptingAnswers = false;
+};
+
 export const getQuestionByIndex = (game: Game, questionIndex: number): Question | undefined =>
   game.questions[questionIndex];
 
@@ -67,12 +72,59 @@ export const startQuestionTimer = (game: Game): void => {
   const currentQuestion = getQuestionByIndex(game, game.currentQuestion);
 
   if (!currentQuestion) {
-    clearQuestionTimer(game);
+    closeQuestionWindow(game);
     return;
   }
 
   clearQuestionTimer(game);
+  game.questionAcceptingAnswers = true;
+  game.questionDeadlineAt = Date.now() + currentQuestion.timeLimitSec * 1000;
   game.questionTimer = setTimeout(() => {
+    game.questionAcceptingAnswers = false;
     game.questionTimer = undefined;
   }, currentQuestion.timeLimitSec * 1000);
+};
+
+export const isQuestionAcceptingAnswers = (game: Game): boolean => {
+  if (!game.questionAcceptingAnswers) {
+    return false;
+  }
+
+  if (game.questionDeadlineAt && Date.now() >= game.questionDeadlineAt) {
+    closeQuestionWindow(game);
+    return false;
+  }
+
+  return true;
+};
+
+export const markPlayerAnswer = (
+  game: Game,
+  player: Player,
+  answerIndex: number,
+  timestamp: number,
+): void => {
+  game.playerAnswers.set(player.index, {
+    answerIndex,
+    timestamp,
+  });
+  player.hasAnswered = true;
+  player.answerTime = game.questionStartTime ? timestamp - game.questionStartTime : undefined;
+
+  const currentQuestion = getQuestionByIndex(game, game.currentQuestion);
+
+  player.answeredCorrectly =
+    currentQuestion !== undefined ? currentQuestion.correctIndex === answerIndex : undefined;
+};
+
+export const haveAllPlayersAnswered = (game: Game): boolean =>
+  game.players.length > 0 && game.players.every((player) => game.playerAnswers.has(player.index));
+
+export const tryCloseQuestionEarly = (game: Game): boolean => {
+  if (!haveAllPlayersAnswered(game)) {
+    return false;
+  }
+
+  closeQuestionWindow(game);
+  return true;
 };

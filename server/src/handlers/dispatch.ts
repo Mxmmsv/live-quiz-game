@@ -1,5 +1,6 @@
 import { sendError } from '../transport/index.js';
 
+import { handleAnswerMessage } from './answer.js';
 import { handleCreateGameMessage } from './create-game.js';
 import { handleJoinGameMessage } from './join-game.js';
 import { handleRegMessage } from './reg.js';
@@ -41,7 +42,11 @@ export const handleClientMessage = ({ message, store, ws }: ClientMessageContext
       return;
 
     case 'answer':
-      sendError(ws, 'Command is not implemented yet');
+      handleAnswerMessage({
+        message,
+        store,
+        ws,
+      });
       return;
 
     default:

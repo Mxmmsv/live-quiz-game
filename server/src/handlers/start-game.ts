@@ -69,6 +69,8 @@ export const handleStartGameMessage = (context: ClientMessageContext): void => {
   game.currentQuestion = 0;
   game.playerAnswers.clear();
   game.questionStartTime = Date.now();
+  game.questionAcceptingAnswers = false;
+  game.questionDeadlineAt = undefined;
 
   for (const player of game.players) {
     player.hasAnswered = false;
