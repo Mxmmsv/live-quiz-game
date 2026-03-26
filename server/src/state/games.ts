@@ -25,6 +25,30 @@ export const getGameAudienceSockets = (store: AppStore, game: Game): WebSocket[]
 export const getPlayerById = (game: Game, userId: string): Player | undefined =>
   game.players.find((player) => player.index === userId);
 
+export const findGameByPlayerId = (store: AppStore, userId: string): Game | undefined => {
+  for (const game of store.gamesById.values()) {
+    if (getPlayerById(game, userId)) {
+      return game;
+    }
+  }
+
+  return undefined;
+};
+
+export const removePlayerFromGame = (game: Game, userId: string): Player | undefined => {
+  const playerIndex = game.players.findIndex((player) => player.index === userId);
+
+  if (playerIndex === -1) {
+    return undefined;
+  }
+
+  const [removedPlayer] = game.players.splice(playerIndex, 1);
+
+  game.playerAnswers.delete(userId);
+
+  return removedPlayer;
+};
+
 export const toPublicPlayers = (players: Player[]): Player[] =>
   players.map(({ index, name, score }) => ({
     index,

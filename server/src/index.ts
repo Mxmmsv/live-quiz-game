@@ -1,10 +1,9 @@
 import 'dotenv/config';
 import { WebSocketServer } from 'ws';
 
-import { handleClientMessage } from './handlers/index.js';
+import { handleClientMessage, handleSocketClose } from './handlers/index.js';
 import { store } from './state/index.js';
 import { parseIncomingMessage, sendError } from './transport/index.js';
-import { clearSocketUser } from './utils/index.js';
 
 const portValue = process.env.PORT;
 
@@ -37,7 +36,7 @@ wss.on('connection', (ws) => {
   });
 
   ws.on('close', () => {
-    clearSocketUser(store, ws);
+    handleSocketClose(store, ws);
   });
 });
 

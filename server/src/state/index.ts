@@ -1,11 +1,13 @@
 export {
   clearQuestionTimer,
   closeQuestionWindow,
+  findGameByPlayerId,
   getGameAudienceSockets,
   getPlayerById,
   haveAllPlayersAnswered,
   isQuestionAcceptingAnswers,
   markPlayerAnswer,
+  removePlayerFromGame,
   startQuestionTimer,
   toPublicPlayers,
   toQuestionMessageData,
