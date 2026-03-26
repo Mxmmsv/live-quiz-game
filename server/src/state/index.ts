@@ -1,5 +1,6 @@
 export {
   clearQuestionTimer,
+  clearQuestionTransitionTimer,
   closeQuestionWindow,
   findGameByPlayerId,
   getGameAudienceSockets,

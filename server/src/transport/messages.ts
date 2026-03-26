@@ -1,7 +1,7 @@
 import WebSocket from 'ws';
 import type { RawData } from 'ws';
 
-import type { WSMessage } from '../types.js';
+import type { ErrorMessageData, WSMessage } from '../types.js';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
@@ -63,4 +63,4 @@ export const broadcast = (sockets: Iterable<WebSocket>, type: string, data: unkn
 };
 
 export const sendError = (ws: WebSocket, message: string): boolean =>
-  send(ws, 'error', { message });
+  send(ws, 'error', { message } satisfies ErrorMessageData);

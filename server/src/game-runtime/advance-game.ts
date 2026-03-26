@@ -1,13 +1,20 @@
-import { getGameAudienceSockets, startQuestionTimer, toQuestionMessageData } from '../state/index.js';
+import {
+  clearQuestionTransitionTimer,
+  getGameAudienceSockets,
+  startQuestionTimer,
+  toQuestionMessageData,
+} from '../state/index.js';
 import type { AppStore } from '../state/types.js';
 import { broadcast } from '../transport/index.js';
 import type { Game, GameFinishedMessageData, ScoreboardEntry } from '../types.js';
 
 import { finalizeQuestion } from './finalize-question.js';
 
+const NEXT_QUESTION_DELAY_MS = 3000;
+
 const resetPlayersForNextQuestion = (game: Game): void => {
   game.playerAnswers.clear();
-  game.questionStartTime = Date.now();
+  game.questionStartTime = undefined;
   game.questionAcceptingAnswers = false;
   game.questionDeadlineAt = undefined;
 
@@ -48,8 +55,9 @@ const sendNextQuestion = (store: AppStore, game: Game, questionIndex: number): b
     return false;
   }
 
+  game.questionTransitionTimer = undefined;
   game.currentQuestion = questionIndex;
-  resetPlayersForNextQuestion(game);
+  game.questionStartTime = Date.now();
   startQuestionTimer(game, () => {
     completeQuestion(store, game);
   });
@@ -59,6 +67,7 @@ const sendNextQuestion = (store: AppStore, game: Game, questionIndex: number): b
 };
 
 const finishGame = (store: AppStore, game: Game): GameFinishedMessageData => {
+  clearQuestionTransitionTimer(game);
   game.status = 'finished';
   game.questionStartTime = undefined;
   game.questionAcceptingAnswers = false;
@@ -84,7 +93,11 @@ export const advanceGameAfterQuestion = (store: AppStore, game: Game): void => {
   const nextQuestionIndex = questionIndex + 1;
 
   if (nextQuestionIndex < game.questions.length) {
-    sendNextQuestion(store, game, nextQuestionIndex);
+    clearQuestionTransitionTimer(game);
+    resetPlayersForNextQuestion(game);
+    game.questionTransitionTimer = setTimeout(() => {
+      sendNextQuestion(store, game, nextQuestionIndex);
+    }, NEXT_QUESTION_DELAY_MS);
     return;
   }
 

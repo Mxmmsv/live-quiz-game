@@ -65,6 +65,15 @@ export const clearQuestionTimer = (game: Game): void => {
   game.questionTimer = undefined;
 };
 
+export const clearQuestionTransitionTimer = (game: Game): void => {
+  if (!game.questionTransitionTimer) {
+    return;
+  }
+
+  clearTimeout(game.questionTransitionTimer);
+  game.questionTransitionTimer = undefined;
+};
+
 export const closeQuestionWindow = (game: Game): void => {
   clearQuestionTimer(game);
   game.questionAcceptingAnswers = false;

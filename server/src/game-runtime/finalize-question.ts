@@ -1,11 +1,7 @@
 import { closeQuestionWindow, getGameAudienceSockets } from '../state/index.js';
 import type { AppStore } from '../state/types.js';
 import { broadcast } from '../transport/index.js';
-import type {
-  Game,
-  PlayerQuestionResult,
-  QuestionResultMessageData,
-} from '../types.js';
+import type { Game, PlayerResult, QuestionResultMessageData } from '../types.js';
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), max);
@@ -14,7 +10,7 @@ const toPlayerQuestionResult = (
   game: Game,
   questionIndex: number,
   playerIndex: number,
-): PlayerQuestionResult => {
+): PlayerResult => {
   const player = game.players[playerIndex];
   const question = game.questions[questionIndex];
   const timeLimitMs = question.timeLimitSec * 1000;
