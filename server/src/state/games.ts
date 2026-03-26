@@ -1,6 +1,6 @@
 import type WebSocket from 'ws';
 
-import type { Game, Player } from '../types.js';
+import type { Game, Player, Question, QuestionMessageData } from '../types.js';
 
 import type { AppStore } from './types.js';
 import { getUserById } from './users.js';
@@ -31,3 +31,48 @@ export const toPublicPlayers = (players: Player[]): Player[] =>
     name,
     score,
   }));
+
+export const clearQuestionTimer = (game: Game): void => {
+  if (!game.questionTimer) {
+    return;
+  }
+
+  clearTimeout(game.questionTimer);
+  game.questionTimer = undefined;
+};
+
+export const getQuestionByIndex = (game: Game, questionIndex: number): Question | undefined =>
+  game.questions[questionIndex];
+
+export const toQuestionMessageData = (
+  game: Game,
+  questionIndex = game.currentQuestion,
+): QuestionMessageData | null => {
+  const question = getQuestionByIndex(game, questionIndex);
+
+  if (!question) {
+    return null;
+  }
+
+  return {
+    options: question.options,
+    questionNumber: questionIndex + 1,
+    text: question.text,
+    timeLimitSec: question.timeLimitSec,
+    totalQuestions: game.questions.length,
+  };
+};
+
+export const startQuestionTimer = (game: Game): void => {
+  const currentQuestion = getQuestionByIndex(game, game.currentQuestion);
+
+  if (!currentQuestion) {
+    clearQuestionTimer(game);
+    return;
+  }
+
+  clearQuestionTimer(game);
+  game.questionTimer = setTimeout(() => {
+    game.questionTimer = undefined;
+  }, currentQuestion.timeLimitSec * 1000);
+};

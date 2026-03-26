@@ -81,6 +81,14 @@ export interface StartGameData {
   gameId: string;
 }
 
+export interface QuestionMessageData {
+  questionNumber: number;
+  totalQuestions: number;
+  text: string;
+  options: string[];
+  timeLimitSec: number;
+}
+
 export interface AnswerData {
   gameId: string;
   questionIndex: number;
