@@ -1,5 +1,6 @@
 import {
   clearQuestionTransitionTimer,
+  closeQuestionWindow,
   getGameAudienceSockets,
   startQuestionTimer,
   toQuestionMessageData,
@@ -69,9 +70,8 @@ const sendNextQuestion = (store: AppStore, game: Game, questionIndex: number): b
 const finishGame = (store: AppStore, game: Game): GameFinishedMessageData => {
   clearQuestionTransitionTimer(game);
   game.status = 'finished';
+  closeQuestionWindow(game);
   game.questionStartTime = undefined;
-  game.questionAcceptingAnswers = false;
-  game.questionDeadlineAt = undefined;
   game.playerAnswers.clear();
 
   const gameFinished: GameFinishedMessageData = {
