@@ -73,6 +73,17 @@ export default tseslint.config(
           caughtErrorsIgnorePattern: '^_',
         },
       ],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['../*', '../**', '../../*', '../../**', '../../../*', '../../../**'],
+              message: 'Use @/... aliases for cross-directory imports inside server/src.',
+            },
+          ],
+        },
+      ],
       'import-x/consistent-type-specifier-style': ['error', 'prefer-top-level'],
       'import-x/no-duplicates': 'error',
       'import-x/no-unresolved': 'error',

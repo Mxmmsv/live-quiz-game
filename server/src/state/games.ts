@@ -1,6 +1,6 @@
 import type WebSocket from 'ws';
 
-import type { Game, Player, Question, QuestionMessageData } from '../types.js';
+import type { Game, Player, Question, QuestionMessageData } from '@/types';
 
 import { getUserById } from './users.js';
 import type { AppStore } from './types.js';

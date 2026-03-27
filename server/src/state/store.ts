@@ -1,4 +1,4 @@
-import type { Game, User } from '../types.js';
+import type { Game, User } from '@/types';
 
 import type { AppStore } from './types.js';
 

@@ -1,7 +1,7 @@
 import WebSocket from 'ws';
 import type { RawData } from 'ws';
 
-import type { ErrorMessageData, WSMessage } from '../types.js';
+import type { ErrorMessageData, WSMessage } from '@/types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
