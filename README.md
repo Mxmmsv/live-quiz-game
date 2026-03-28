@@ -12,40 +12,15 @@ A real-time quiz game built as a small monorepo with a React frontend and a WebS
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Prerequisites](#prerequisites)
 - [Setup](#setup)
-- [Environment Configuration](#environment-configuration)
 - [Available Scripts](#available-scripts)
-- [Run Modes](#run-modes)
-- [Usage](#usage)
 - [Libraries Used](#libraries-used)
 - [Project Structure](#project-structure)
 
-## Overview
-
-This repository provides:
-
-- a ready-to-use React client for hosting and joining live quiz sessions
-- a TypeScript WebSocket backend with in-memory game state
-- full quiz flow support: registration, game creation, joining, game start, answers, results, and final scoreboard
-- development and built run modes from the root workspace
-- TypeScript path aliases via `@/`
-- linting, formatting, and type-checking for the backend workspace
-
-Key code entrypoints:
-
-- [`server/src/index.ts`](./server/src/index.ts) starts the WebSocket server
-- [`server/src/types.ts`](./server/src/types.ts) defines the main runtime and protocol types
-- [`client/src/App.tsx`](./client/src/App.tsx) contains the main frontend flow
-- [`package.json`](./package.json) defines the root script surface
-
-## Prerequisites
+## Setup
 
 > [!IMPORTANT]
 > This project requires **Node.js 24.x** and the npm version bundled with that release line.
-
-## Setup
 
 ### 1. Clone the repository
 
@@ -67,182 +42,51 @@ npm install
 
 ### 4. Create a local `.env` file from the example
 
-Bash:
-
 ```bash
 cp server/.env.example server/.env
 ```
-
-## Environment Configuration
-
-The committed example file is [`server/.env.example`](./server/.env.example), and the required runtime variable is:
-
-```env
-PORT=3000
-```
-
-> [!IMPORTANT]
-> [`server/src/types/env.d.ts`](./server/src/types/env.d.ts) contains the TypeScript declaration for `process.env.PORT`.
 
 ## Available Scripts
 
 All scripts are defined in the root [`package.json`](./package.json), [`server/package.json`](./server/package.json), and [`client/package.json`](./client/package.json).
 
-### Start the app in development mode
+### Root package scripts
 
-Runs the backend in watch mode and the frontend in Vite dev mode.
+| Command                | Purpose                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`          | Runs the backend in watch mode and the frontend in Vite dev mode        |
+| `npm start`            | Runs the compiled backend together with the built frontend preview      |
+| `npm run start:server` | Runs the built backend only                                             |
+| `npm run start:client` | Delegates to the client workspace `start` script through the root alias |
+| `npm run build`        | Builds both the backend and frontend workspaces                         |
+| `npm run lint`         | Runs backend lint checks from the root workspace                        |
+| `npm run lint:fix`     | Applies safe ESLint fixes for the backend workspace                     |
+| `npm run format`       | Formats backend files with Prettier                                     |
+| `npm run format:check` | Verifies backend formatting without rewriting files                     |
+| `npm run lint:staged`  | Runs `lint-staged` for staged files                                     |
+| `npm run prepare`      | Installs Husky Git hooks                                                |
 
-```bash
-npm run dev
-```
+### Client package scripts
 
-### Start the built app
+| Command                              | Purpose                              |
+| ------------------------------------ | ------------------------------------ |
+| `npm run dev --workspace=client`     | Starts the frontend in Vite dev mode |
+| `npm run build --workspace=client`   | Builds the frontend                  |
+| `npm run preview --workspace=client` | Serves the built frontend preview    |
 
-Runs the compiled backend together with the built frontend preview.
+### Server package scripts
 
-```bash
-npm start
-```
+| Command                                   | Purpose                                             |
+| ----------------------------------------- | --------------------------------------------------- |
+| `npm run dev --workspace=server`          | Starts the backend in watch mode with `tsx`         |
+| `npm run start --workspace=server`        | Runs the built backend from `server/dist/index.js`  |
+| `npm run build --workspace=server`        | Compiles the backend and rewrites TS path aliases   |
+| `npm run type-check --workspace=server`   | Runs `tsc --noEmit` for the backend                 |
+| `npm run lint --workspace=server`         | Runs ESLint for backend source and config files     |
+| `npm run lint:fix --workspace=server`     | Applies safe ESLint fixes for the backend           |
+| `npm run format --workspace=server`       | Formats backend files with Prettier                 |
+| `npm run format:check --workspace=server` | Verifies backend formatting without rewriting files |
 
-### Build the project
-
-Builds both the backend and frontend workspaces.
-
-```bash
-npm run build
-```
-
-### Start only the built backend
-
-Runs the compiled backend from `server/dist`.
-
-```bash
-npm run start:server
-```
-
-### Run the linter
-
-Checks the backend workspace with ESLint.
-
-```bash
-npm run lint
-```
-
-### Run the linter with auto-fixes
-
-Applies safe ESLint fixes where possible.
-
-```bash
-npm run lint:fix
-```
-
-### Format the backend workspace
-
-Formats backend source and config files with Prettier.
-
-```bash
-npm run format
-```
-
-### Check formatting without rewriting files
-
-Verifies whether the backend workspace already matches the Prettier style.
-
-```bash
-npm run format:check
-```
-
-### Run workspace-specific commands
-
-Backend:
-
-```bash
-npm run dev --workspace=server
-npm run start --workspace=server
-npm run build --workspace=server
-npm run type-check --workspace=server
-```
-
-Frontend:
-
-```bash
-npm run dev --workspace=client
-npm run build --workspace=client
-npm run preview --workspace=client
-```
-
-## Run Modes
-
-The project exposes two primary startup flows:
-
-```mermaid
-flowchart LR
-  DEV["npm run dev"] --> SERVERDEV["server: tsx watch src/index.ts"]
-  DEV --> CLIENTDEV["client: vite dev"]
-  PROD["npm start"] --> SERVERPROD["server: node dist/index.js"]
-  PROD --> CLIENTPROD["client: vite preview"]
-```
-
-### Development mode
-
-- backend URL: `ws://localhost:3000`
-- frontend URL: `http://localhost:5173`
-- hot reload for the client and watch mode for the server
-
-### Built mode
-
-- run `npm run build` first
-- backend URL: `ws://localhost:3000`
-- frontend URL: `http://localhost:4173`
-- uses compiled backend output from `server/dist`
-
-## Usage
-
-> [!TIP]
-> The examples below assume the application is already running locally.
-
-### Start the full app for development
-
-```bash
-npm run dev
-```
-
-Then open:
-
-```text
-http://localhost:5173
-```
-
-### Start the built version
-
-```bash
-npm run build
-npm start
-```
-
-Then open:
-
-```text
-http://localhost:4173
-```
-
-### Typical game flow
-
-1. Open the app in two browser tabs
-2. Register or log in from both tabs
-3. Create a game in one tab
-4. Join the room from another tab using the 6-character code
-5. Start the game as the host
-6. Submit answers as players
-7. Review `question_result` updates and the final scoreboard
-
-### Current runtime behavior
-
-- game state is stored in memory
-- scoring depends on answer correctness and response speed
-- questions can finalize early when all active players have answered
-- the next question is sent after a short delay following `question_result`
-- disconnects update the player list and clean up answer state
 
 ## Libraries Used
 
@@ -321,12 +165,3 @@ server/
 |-- package.json
 `-- tsconfig.json
 ```
-
-Quick map of responsibilities:
-
-- [`server/src/index.ts`](./server/src/index.ts): WebSocket server startup and connection lifecycle
-- [`server/src/handlers/dispatch.ts`](./server/src/handlers/dispatch.ts): message routing
-- [`server/src/state/store.ts`](./server/src/state/store.ts): shared in-memory store
-- [`server/src/game-runtime/finalize-question.ts`](./server/src/game-runtime/finalize-question.ts): score calculation and question result emission
-- [`server/src/game-runtime/advance-game.ts`](./server/src/game-runtime/advance-game.ts): next-question flow and final scoreboard
-- [`client/src/App.tsx`](./client/src/App.tsx): main client-side quiz flow
