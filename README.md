@@ -1,85 +1,190 @@
-# Assignment: WebSocket Live Quiz Game
+# Live Quiz Game
 
-## What to do
+![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)
+![WebSocket](https://img.shields.io/badge/Realtime-WebSocket-010101)
+![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite&logoColor=white)
+![ESLint](https://img.shields.io/badge/Lint-ESLint-4B32C3?logo=eslint&logoColor=white)
+![Prettier](https://img.shields.io/badge/Format-Prettier-F7B93E?logo=prettier&logoColor=black)
 
-1. **Fork** this repository
-2. **Implement** the WebSocket server in the `server/` folder
-3. The **client** (React frontend) in `client/` is already fully implemented and ready to use — do not modify it
+A real-time quiz game built as a small monorepo with a React frontend and a WebSocket backend powered by `ws`.
 
-## Project structure
+## Table of Contents
 
-```
-├── client/          # Frontend (React + Vite) — fully working, do not modify
-├── server/          # Backend (Node.js + ws) — YOUR implementation goes here
-│   ├── src/
-│   │   ├── index.ts   # Server entry point (starter code provided)
-│   │   └── types.ts   # TypeScript interfaces for all data structures
-│   ├── package.json
-│   └── tsconfig.json
-└── package.json     # Root workspace config
-```
+- [Setup](#setup)
+- [Available Scripts](#available-scripts)
+- [Libraries Used](#libraries-used)
+- [Project Structure](#project-structure)
 
-## Getting started
+## Setup
+
+> [!IMPORTANT]
+> This project requires **Node.js 24.x** and the npm version bundled with that release line.
+
+### 1. Clone the repository
 
 ```bash
-# Install all dependencies (server + client)
+git clone https://github.com/Mxmmsv/live-quiz-game mxmmsv-live-quiz-game
+```
+
+### 2. Enter the project directory
+
+```bash
+cd mxmmsv-live-quiz-game
+```
+
+### 3. Switch to the `develop` branch
+
+```bash
+git switch develop
+```
+
+### 4. Install dependencies
+
+```bash
 npm install
-
-# Run both server and client in dev mode
-npm run dev
-
-# Or run them separately:
-npm run start:server   # server only (ws://localhost:3000)
-npm run start:client   # client only (http://localhost:5173)
 ```
 
-## What is provided in `server/`
-
-- **`src/types.ts`** — all TypeScript interfaces you need: `Player`, `Question`, `Game`, `User`, `WSMessage`, and request data types (`RegData`, `CreateGameData`, `JoinGameData`, `StartGameData`, `AnswerData`)
-- **`src/index.ts`** — starter code that creates a `WebSocketServer` on port 3000. You need to implement all message handlers here
-- **`package.json`** — dependencies already configured (`ws`, `dotenv`, TypeScript tooling)
-
-## What you need to implement
-
-Your server must handle all WebSocket commands described in the assignment specification. The client expects the following message protocol (all messages are JSON strings with `{ type, data, id: 0 }` format):
-
-**Client → Server commands:**
-- `reg` — register or login a player
-- `create_game` — host creates a game with questions
-- `join_game` — player joins a game by room code
-- `start_game` — host starts the game
-- `answer` — player submits an answer
-
-**Server → Client responses:**
-- `reg` — registration result
-- `game_created` — game created with gameId and room code
-- `game_joined` — join confirmation
-- `player_joined` — broadcast when a player joins
-- `update_players` — broadcast updated player list
-- `question` — broadcast a question (without correct answer!)
-- `answer_accepted` — answer submission confirmed
-- `question_result` — broadcast results after a question ends
-- `game_finished` — broadcast final scoreboard
-- `error` — error message
-
-Refer to the full assignment specification for detailed data structures and the expected game flow.
-
-## How to test
-
-1. Start the server: `npm run start:server`
-2. Start the client: `npm run start:client`
-3. Open `http://localhost:5173` in two browser tabs
-4. In one tab — register and create a game (host)
-5. In the other tab — register and join the game using the room code
-6. Host starts the game, player answers questions
-7. Verify scores, results, and final scoreboard
-
-## Build for production
+### 5. Create a local `.env` file from the example
 
 ```bash
-# Build server
-cd server && npm run build
+cp server/.env.example server/.env
+```
 
-# Start built server
+### 6. Run the application
+
+For local development:
+
+```bash
+npm run dev
+```
+
+For the built version:
+
+> [!NOTE]
+> The root `start` script runs the built backend and the built frontend preview, so build artifacts must exist first.
+
+```bash
+npm run build
 npm run start
+```
+
+## Available Scripts
+
+All scripts are defined in the root [`package.json`](./package.json), [`server/package.json`](./server/package.json), and [`client/package.json`](./client/package.json).
+
+### Root package scripts
+
+| Command                | Purpose                                                                 |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`          | Runs the backend in watch mode and the frontend in Vite dev mode        |
+| `npm start`            | Runs the compiled backend together with the built frontend preview      |
+| `npm run start:server` | Runs the built backend only                                             |
+| `npm run start:client` | Delegates to the client workspace `start` script through the root alias |
+| `npm run build`        | Builds both the backend and frontend workspaces                         |
+| `npm run lint`         | Runs backend lint checks from the root workspace                        |
+| `npm run lint:fix`     | Applies safe ESLint fixes for the backend workspace                     |
+| `npm run format`       | Formats backend files with Prettier                                     |
+| `npm run format:check` | Verifies backend formatting without rewriting files                     |
+| `npm run lint:staged`  | Runs `lint-staged` for staged files                                     |
+| `npm run prepare`      | Installs Husky Git hooks                                                |
+
+### Client package scripts
+
+| Command                              | Purpose                              |
+| ------------------------------------ | ------------------------------------ |
+| `npm run dev --workspace=client`     | Starts the frontend in Vite dev mode |
+| `npm run build --workspace=client`   | Builds the frontend                  |
+| `npm run preview --workspace=client` | Serves the built frontend preview    |
+
+### Server package scripts
+
+| Command                                   | Purpose                                             |
+| ----------------------------------------- | --------------------------------------------------- |
+| `npm run dev --workspace=server`          | Starts the backend in watch mode with `tsx`         |
+| `npm run start --workspace=server`        | Runs the built backend from `server/dist/index.js`  |
+| `npm run build --workspace=server`        | Compiles the backend and rewrites TS path aliases   |
+| `npm run type-check --workspace=server`   | Runs `tsc --noEmit` for the backend                 |
+| `npm run lint --workspace=server`         | Runs ESLint for backend source and config files     |
+| `npm run lint:fix --workspace=server`     | Applies safe ESLint fixes for the backend           |
+| `npm run format --workspace=server`       | Formats backend files with Prettier                 |
+| `npm run format:check --workspace=server` | Verifies backend formatting without rewriting files |
+
+## Libraries Used
+
+### Runtime dependencies
+
+- [`ws`](https://www.npmjs.com/package/ws): WebSocket server transport
+- [`dotenv`](https://www.npmjs.com/package/dotenv): loads backend environment variables
+- [`react`](https://www.npmjs.com/package/react): frontend UI library
+- [`react-dom`](https://www.npmjs.com/package/react-dom): React DOM renderer
+
+### Development and tooling dependencies
+
+- [`typescript`](https://www.npmjs.com/package/typescript): TypeScript compiler and type system
+- [`tsx`](https://www.npmjs.com/package/tsx): runs the backend entrypoint in development
+- [`vite`](https://www.npmjs.com/package/vite): frontend dev server and build tool
+- [`tsc-alias`](https://www.npmjs.com/package/tsc-alias): rewrites `@/` path aliases in compiled backend output
+- [`concurrently`](https://www.npmjs.com/package/concurrently): runs root workspace scripts in parallel
+- [`eslint`](https://www.npmjs.com/package/eslint): core linter
+- [`@eslint/js`](https://www.npmjs.com/package/@eslint/js): base ESLint flat config rules
+- [`typescript-eslint`](https://www.npmjs.com/package/typescript-eslint): TypeScript-aware linting support
+- [`eslint-plugin-import-x`](https://www.npmjs.com/package/eslint-plugin-import-x): import validation rules
+- [`eslint-plugin-simple-import-sort`](https://www.npmjs.com/package/eslint-plugin-simple-import-sort): import sorting rules
+- [`eslint-config-prettier`](https://www.npmjs.com/package/eslint-config-prettier): disables formatting rules that conflict with Prettier
+- [`prettier`](https://www.npmjs.com/package/prettier): code formatter
+- [`globals`](https://www.npmjs.com/package/globals): shared global definitions for ESLint config
+- [`husky`](https://www.npmjs.com/package/husky): Git hook runner
+- [`lint-staged`](https://www.npmjs.com/package/lint-staged): staged-file linting and formatting
+
+## Project Structure
+
+```text
+client/
+|-- src/
+|   |-- components/
+|   |-- hooks/
+|   |-- App.tsx
+|   |-- index.css
+|   |-- main.tsx
+|   `-- types.ts
+`-- package.json
+
+server/
+|-- src/
+|   |-- game-runtime/
+|   |   |-- advance-game.ts
+|   |   |-- finalize-question.ts
+|   |   `-- index.ts
+|   |-- handlers/
+|   |   |-- answer.ts
+|   |   |-- create-game.ts
+|   |   |-- dispatch.ts
+|   |   |-- disconnect.ts
+|   |   |-- join-game.ts
+|   |   |-- reg.ts
+|   |   |-- start-game.ts
+|   |   |-- types.ts
+|   |   `-- index.ts
+|   |-- state/
+|   |   |-- games.ts
+|   |   |-- store.ts
+|   |   |-- types.ts
+|   |   |-- users.ts
+|   |   `-- index.ts
+|   |-- transport/
+|   |   |-- messages.ts
+|   |   `-- index.ts
+|   |-- types/
+|   |   `-- env.d.ts
+|   |-- utils/
+|   |   |-- socket.ts
+|   |   `-- index.ts
+|   |-- index.ts
+|   `-- types.ts
+|-- .env.example
+|-- eslint.config.js
+|-- package.json
+`-- tsconfig.json
 ```

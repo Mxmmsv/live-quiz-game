@@ -1,4 +1,4 @@
-import type { WebSocket } from 'ws';
+import type WebSocket from 'ws';
 
 export interface Player {
   name: string;
@@ -17,6 +17,11 @@ export interface Question {
   timeLimitSec: number;
 }
 
+export interface AnswerRecord {
+  answerIndex: number;
+  timestamp: number;
+}
+
 export interface Game {
   id: string;
   code: string;
@@ -25,9 +30,12 @@ export interface Game {
   players: Player[];
   currentQuestion: number;
   status: 'waiting' | 'in_progress' | 'finished';
+  questionAcceptingAnswers?: boolean;
+  questionDeadlineAt?: number;
   questionStartTime?: number;
   questionTimer?: NodeJS.Timeout;
-  playerAnswers: Map<string, { answerIndex: number; timestamp: number }>;
+  questionTransitionTimer?: NodeJS.Timeout;
+  playerAnswers: Map<string, AnswerRecord>;
 }
 
 export interface User {
@@ -39,8 +47,16 @@ export interface User {
 
 export interface WSMessage {
   type: string;
-  data: any;
+  data: unknown;
   id: number;
+}
+
+export interface GameIdData {
+  gameId: string;
+}
+
+export interface QuestionIndexData {
+  questionIndex: number;
 }
 
 export interface RegData {
@@ -48,20 +64,72 @@ export interface RegData {
   password: string;
 }
 
+export interface RegResponseData {
+  name: string;
+  index: string;
+  error: boolean;
+  errorText: string;
+}
+
 export interface CreateGameData {
   questions: Question[];
+}
+
+export interface GameCreatedResponseData {
+  gameId: string;
+  code: string;
 }
 
 export interface JoinGameData {
   code: string;
 }
 
-export interface StartGameData {
-  gameId: string;
+export type GameJoinedResponseData = GameIdData;
+
+export interface PlayerJoinedMessageData {
+  playerName: string;
+  playerCount: number;
 }
 
-export interface AnswerData {
-  gameId: string;
-  questionIndex: number;
+export type StartGameData = GameIdData;
+
+export interface QuestionMessageData {
+  questionNumber: number;
+  totalQuestions: number;
+  text: string;
+  options: string[];
+  timeLimitSec: number;
+}
+
+export type AnswerAcceptedMessageData = QuestionIndexData;
+
+export interface AnswerData extends GameIdData, QuestionIndexData {
   answerIndex: number;
+}
+
+export interface PlayerResult {
+  name: string;
+  answered: boolean;
+  correct: boolean;
+  pointsEarned: number;
+  totalScore: number;
+}
+
+export interface QuestionResultMessageData extends QuestionIndexData {
+  correctIndex: number;
+  playerResults: PlayerResult[];
+}
+
+export interface ScoreboardEntry {
+  name: string;
+  score: number;
+  rank: number;
+}
+
+export interface GameFinishedMessageData {
+  scoreboard: ScoreboardEntry[];
+}
+
+export interface ErrorMessageData {
+  message: string;
 }
