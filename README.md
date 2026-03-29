@@ -34,16 +34,40 @@ git clone https://github.com/Mxmmsv/live-quiz-game mxmmsv-live-quiz-game
 cd mxmmsv-live-quiz-game
 ```
 
-### 3. Install dependencies
+### 3. Switch to the `develop` branch
+
+```bash
+git switch develop
+```
+
+### 4. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Create a local `.env` file from the example
+### 5. Create a local `.env` file from the example
 
 ```bash
 cp server/.env.example server/.env
+```
+
+### 6. Run the application
+
+For local development:
+
+```bash
+npm run dev
+```
+
+For the built version:
+
+> [!NOTE]
+> The root `start` script runs the built backend and the built frontend preview, so build artifacts must exist first.
+
+```bash
+npm run build
+npm run start
 ```
 
 ## Available Scripts
@@ -86,7 +110,6 @@ All scripts are defined in the root [`package.json`](./package.json), [`server/p
 | `npm run lint:fix --workspace=server`     | Applies safe ESLint fixes for the backend           |
 | `npm run format --workspace=server`       | Formats backend files with Prettier                 |
 | `npm run format:check --workspace=server` | Verifies backend formatting without rewriting files |
-
 
 ## Libraries Used
 
